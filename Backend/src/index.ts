@@ -4,10 +4,11 @@ import { userMiddleware } from "./middleware.js";
 import { random } from "./utils.js";
 import { JWT_PASSWORD } from "./config.js";
 import { ContentModel, LinkModel, UserModel } from "./db.js";
+import cors from "cors";
 
 const app = express();
 app.use(express.json());
-// app.use(cors());
+app.use(cors());
 
 app.post("/api/v1/signup", async (req, res) => {
     // TODO: zod validation , hash the password
